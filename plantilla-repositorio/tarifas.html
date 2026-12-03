@@ -1,187 +1,213 @@
-<!DOCTYPE html>
-<!--
-  Página: Servicios · Rueda Libre
-  Equipo: NOMBRE DEL EQUIPO
-  Última revisión: FECHA
--->
+<!doctype html>
+<!-- Página de tarifas de Rueda Libre -->
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: título único y descriptivo, por ejemplo «Tarifas · Rueda Libre» -->
-  <title>Tarifas</title>
-  <!-- TODO (sesión 8): enlaza aquí tu hoja de estilos -->
-   <link rel="stylesheet" href="css/estilos.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Precios de alquiler de bicicletas eléctricas, reparaciones y horarios de apertura."
+    />
+    <title>Tarifas · Rueda Libre</title>
+    <link rel="icon" type="image/png" href="Imagenes/fav.png" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
 
-<body>
-  <header>
-    <!-- TODO: nombre o logo del negocio -->
-    <img src="/Imagenes/logo.png" alt="Logo" width="600">
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="tarifas.html">Tarifas</a></li>
-        <li><a href="reservas.html">Reservas</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="preguntas.html">Preguntas Frecuentes</a></li>
-      </ul>
-    </nav>
-  </header>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <main>
-    <!-- TODO: un único h1 con el título de la página -->
-    <h1>Tarifas</h1>
-    <!-- TODO (sesión 3): sustituye por el texto real de la carpeta «textos» -->
-    <!--<p>Texto de la página.</p> -->
+    <header>
+      <a href="index.html">
+        <img src="Imagenes/logo.png" alt="Rueda Libre - Inicio" width="600" />
+      </a>
 
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="tarifas.html" aria-current="page">Tarifas</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <table>
-  <caption>Tarifas de alquiler de bicicletas eléctricas</caption>
-  <thead>
-    <tr>
-      <th colspan="4">ALQUILER</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="col">Modelo</th>
-      <th scope="col">Por hora</th>
-      <th scope="col">Por dia</th>
-      <th scope="col">Fin de semana</th>
-    </tr>
+    <main id="contenido">
+      <h1>Tarifas y horarios</h1>
 
-    <tr>
-      <th scope="row">Urbana</th>
-      <td>6€</td>
-      <td>25€</td>
-      <td>45€</td>
-    </tr>
+      <!-- Tabla de precios de alquiler -->
+      <section>
+        <h2>Alquiler de bicicletas</h2>
 
-    <tr>
-      <th scope="row">Montaña</th>
-      <td>9€</td>
-      <td>38€</td>
-      <td>70€</td>
-    </tr>
+        <div
+          class="tabla-responsive"
+          role="region"
+          aria-label="Tarifas de alquiler"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Tarifas de alquiler de bicicletas eléctricas
+            </caption>
 
-    <tr>
-      <th scope="row">Plegable</th>
-      <td>5€</td>
-      <td>20€</td>
-      <td>35€</td>
-    </tr>
-  </tbody>
-  <tfoot>
-    <tr>
-      <td colspan="4"><em><strong>Fianza en todos los modelos: 50 €,</strong> que se devuelve al entregar la bici</em>.</td>
-    </tr>
-  </tfoot>
-</table>
+            <thead>
+              <tr>
+                <th scope="col">Modelo</th>
+                <th scope="col">Por hora</th>
+                <th scope="col">Por día</th>
+                <th scope="col">Fin de semana</th>
+              </tr>
+            </thead>
 
-<!--
-<figure>
-      <img src="Imagenes/taller-400.jpg" alt="bicicleta dentro del taller" width="800">
-    </figure>
-  -->
+            <tbody>
+              <tr>
+                <th scope="row">Urbana</th>
+                <td>6 €</td>
+                <td>25 €</td>
+                <td>45 €</td>
+              </tr>
 
-<table>
-  <caption>Precios orientativos del taller</caption>
-  <thead>
-    <tr>
-      <th colspan="2">TALLER</th>
-    </tr>
-  </thead>
+              <tr>
+                <th scope="row">Montaña</th>
+                <td>9 €</td>
+                <td>38 €</td>
+                <td>70 €</td>
+              </tr>
 
-  <tbody>
-    <tr>
-      <th scope="col">Servicio</th>
-      <th scope="col">Precio</th>
-    </tr>
+              <tr>
+                <th scope="row">Plegable</th>
+                <td>5 €</td>
+                <td>20 €</td>
+                <td>35 €</td>
+              </tr>
+            </tbody>
 
-    <tr>
-      <td>Revision basica</td>
-      <td>25€</td>
-    </tr>
+            <tfoot>
+              <tr>
+                <td colspan="4">
+                  <strong>Fianza: 50 €</strong> en todos los modelos. Se
+                  devuelve al entregar la bici.
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
 
-    <tr>
-      <td>Cambio de camara</td>
-      <td>12€</td>
-    </tr>
+      <!-- Tabla de precios del taller -->
+      <section>
+        <h2>Taller y reparaciones</h2>
 
-    <tr>
-      <td>Ajuste de frenos</td>
-      <td>15€</td>
-    </tr>
+        <div
+          class="tabla-responsive"
+          role="region"
+          aria-label="Precios del taller"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Precios orientativos del taller
+            </caption>
 
-    <tr>
-      <td>Revision de bateria y motor</td>
-      <td>30€</td>
-    </tr>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Precio</th>
+              </tr>
+            </thead>
 
-  </tbody>
-</table>
+            <tbody>
+              <tr>
+                <th scope="row">Revisión básica</th>
+                <td>25 €</td>
+              </tr>
 
-<table>
+              <tr>
+                <th scope="row">Cambio de cámara</th>
+                <td>12 €</td>
+              </tr>
 
-    <caption>Horario de apertura</caption>
+              <tr>
+                <th scope="row">Ajuste de frenos</th>
+                <td>15 €</td>
+              </tr>
 
+              <tr>
+                <th scope="row">Revisión de batería y motor</th>
+                <td>30 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-  <tbody>
+      <!-- Tabla de horarios -->
+      <section id="horarios">
+        <h2>Horario de apertura</h2>
 
-    <tr>
-      <th scope="col">Dia</th>
-      <th scope="col">Mañana</th>
-      <th scope="col">Tarde</th>
-      <th>  </th>
-    </tr>
+        <div
+          class="tabla-responsive"
+          role="region"
+          aria-label="Horario de apertura"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Horario semanal de atención al público
+            </caption>
 
+            <thead>
+              <tr>
+                <th scope="col">Día</th>
+                <th scope="col">Mañana</th>
+                <th scope="col">Tarde</th>
+              </tr>
+            </thead>
 
+            <tbody>
+              <tr>
+                <th scope="row">Lunes a viernes</th>
+                <td>09:30 - 14:00</td>
+                <td>16:30 - 20:00</td>
+              </tr>
 
-    <tr>
-      <th scope="row">Lunes a Viernes</th>
-      <td>9:30 a 14:00</td>
-      <td>16:30 a 20:00</td>
-      <td>  </td>
-    </tr>
+              <tr>
+                <th scope="row">Sábado</th>
+                <td>10:00 - 14:00</td>
+                <td>Cerrado</td>
+              </tr>
 
-    <tr>
-      <th scope="colgroup">Sabado</th>
-      <td>10:00 a 14:00</td>
-      <td>Cerrado</td>
-      <th rowspan="2" scope="col">Rutas guiadas:<br>consultar fechas</th>
-    </tr>
+              <tr>
+                <th scope="row">Domingo</th>
+                <td>Cerrado</td>
+                <td>Cerrado</td>
+              </tr>
+            </tbody>
 
-    <tr>
-      <th scope="colgroup">Domingo</th>
-      <td>Cerrado</td>
-      <td>Cerrado</td>
-    </tr>
+            <tfoot>
+              <tr>
+                <td colspan="3">
+                  <strong>Agosto:</strong> de 10:00 a 14:00 de lunes a sábado.
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
 
-    </tbody>
+        <p>Rutas guiadas los fines de semana: consultar fechas.</p>
+      </section>
 
+      <div class="acciones">
+        <a class="boton" href="reservas.html">Reservar ahora</a>
+      </div>
+    </main>
 
-
-    <tfoot>
-    <tr>
-      <td colspan="4"><em> <strong>Nota: </strong>Agosto, de 10:00 a 14:00 de lunes a sábado.</em></td>
-    </tr>
-  </tfoot>
-</table>
-
-</main>
-
-
-
-<hr>
-  <footer>
-    <!-- TODO: dirección, teléfono (tel:) y correo (mailto:) -->
-     <p>Calle de la Rueda, 12, 28901 Getafe (Madrid)</p>
-     <a href="mailto:hola@ruedalibre.example">Escríbenos</a>
-     <a href="tel:+34910000000">Llámanos</a>
-   <!-- <p>&copy; Rueda Libre</p> -->
-    <p>&copy; Rueda Libre</p>
-  </footer>
-</body>
+    <footer>
+      <address>Calle de la Rueda, 12, 28901 Getafe (Madrid)</address>
+      <a href="mailto:hola@ruedalibre.example">Escríbenos</a>
+      <a href="tel:+34910000000">Llámanos</a>
+      <p>&copy; Rueda Libre</p>
+    </footer>
+  </body>
 </html>

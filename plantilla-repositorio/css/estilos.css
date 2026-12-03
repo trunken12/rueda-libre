@@ -1,138 +1,802 @@
-* {
+/* =========================================
+   RUEDA LIBRE - Hoja de estilos
+   Unidad formativa: UF1841
+   ========================================= */
+
+/* =========================================
+   1. VARIABLES
+   ========================================= */
+
+:root {
+  --color-primario: #146346;
+  --color-secundario: #1a7f5a;
+  --color-enlace: #0b6623;
+  --color-destacado: #b84a00;
+  --color-texto: #1f2421;
+  --color-fondo: #ffffff;
+  --color-superficie: #f4f8f6;
+  --color-borde: #c5d6cd;
+
+  --fuente-principal: system-ui, sans-serif;
+  --ancho-maximo: 1200px;
+  --radio: 8px;
+  --espacio: 1rem;
+  --sombra: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   2. ESTILOS BASE
+   ========================================= */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  max-width: 1200px;
+  max-width: var(--ancho-maximo);
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 1rem;
-  font-family: system-ui, sans-serif;
+  padding: 0.75rem;
+
+  font-family: var(--fuente-principal);
   font-size: 1rem;
-  line-height: 1.5;
-  /* Gris muy oscuro (menos agresivo que el negro puro, contraste 15.9:1) */
-  color: #1f2421;
-  background-color: #ffffff;
-  text-align: left;
+  line-height: 1.6;
+
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-primario);
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  padding: 1rem;
+
+  font-size: 1.6rem;
+
+  color: var(--color-fondo);
+  background-color: var(--color-primario);
+  border-radius: var(--radio);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-enlace);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--color-destacado);
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radio);
+}
+
+address {
+  font-style: normal;
+}
+
+/* =========================================
+   3. ACCESIBILIDAD
+   ========================================= */
+
+/* Foco visible para navegar con teclado */
+
+:focus-visible {
+  outline: 3px solid var(--color-destacado);
+  outline-offset: 4px;
+}
+
+/* Enlace para saltar al contenido principal */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+
+  padding: 0.75rem 1rem;
+
+  color: #ffffff;
+  background-color: var(--color-primario);
+  border-radius: var(--radio);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #ffffff;
+}
+
+/* =========================================
+   4. ESTRUCTURA GENERAL CON GRID
+   ========================================= */
+
+body {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+
+  grid-template-areas:
+    'cabecera'
+    'contenido'
+    'pie';
+
+  gap: var(--espacio);
 }
 
 header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  align-items: center;
-  gap: 1rem;
-  color: #0b6623;
+  grid-area: cabecera;
 }
 
-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1rem;
+main {
+  grid-area: contenido;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+
+  min-width: 0;
+  gap: var(--espacio);
 }
+
+footer {
+  grid-area: pie;
+}
+
+main section {
+  min-width: 0;
+  padding: 1rem;
+
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+main section > :last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   5. CABECERA Y NAVEGACIÓN
+   ========================================= */
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+
+  gap: 1rem;
+  padding-bottom: 1rem;
+
+  border-bottom: 2px solid var(--color-borde);
+}
+
+header img {
+  width: 180px;
+  height: auto;
+}
+
+/* Menú organizado mediante Flexbox */
 
 header nav ul {
   display: flex;
-  flex: 1;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+header nav li {
   margin: 0;
 }
 
 header nav a {
   display: block;
-  padding: 0.55rem 0.8rem;
-  color: #0b6623;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+
+  color: var(--color-primario);
+
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
-  border-radius: 0.35rem;
-  transition: background-color 0.15s ease, color 0.15s ease;
+
+  border-radius: var(--radio);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
+
+/* Estados del menú */
 
 header nav a:hover,
-header nav a:focus-visible {
+header nav a:focus-visible,
+header nav a[aria-current='page'] {
   color: #ffffff;
-  background-color: #1a7f5a;
+  background-color: var(--color-primario);
 }
 
-header img {
-  display: block;
-  width: min(100%, 15rem);
-  height: auto;
-}
+/* Identificación de la página actual */
 
-@media (max-width: 700px) {
-  header {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-  }
-
-  header nav,
-  header nav ul {
-    justify-content: center;
-  }
-}
-
-h1, h2, h3 {
-  /* Verde bosque profundo (contraste 5.9:1 sobre blanco, cumple AA y AAA en títulos grandes) */
-  color: #146346;
-  line-height: 1.2;
-}
-
-h1 {
-  padding: 0.75rem 1rem;
-  color: #ffffff;
-  background-color: #1a7f5a;
-}
-
-
-
-
-
-ul, ol {
-  list-style: none;
-  padding: 0; /* opcional, quita la sangría izquierda */
-}
-
-
-a {
-  /* Verde esmeralda oscuro (contraste 6.4:1 sobre blanco, muy legible) */
-  color: #0b6623;
-  /* Se recomienda mantener el subrayado en textos para no depender solo del color */
+header nav a[aria-current='page'] {
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-a:hover, a:focus-visible {
-  /* Terracota / naranja quemado oscuro (contraste 5.1:1; tu #ff7b00 anterior solo tenía 2.5:1) */
-  color: #b84a00;
+/* =========================================
+   6. BOTONES Y ENLACES DE ACCIÓN
+   ========================================= */
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 1rem;
+  margin-top: 1.25rem;
 }
 
-/* Si decides reactivar tu clase destacado */
-.destacado {
-  font-weight: bold;
-  /* Rojo carmesí (contraste 5.9:1, excelente legibilidad) */
-  color: #b3261e;
+.boton {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+
+  color: #ffffff;
+  background-color: var(--color-primario);
+
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-main {
+.boton:hover,
+.boton:focus-visible {
+  color: #ffffff;
+  background-color: #0d4933;
+  border-color: #0d4933;
+}
+
+.boton:active {
+  background-color: #093524;
+  border-color: #093524;
+}
+
+.boton-secundario {
+  color: var(--color-primario);
+  background-color: transparent;
+}
+
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
+  color: #ffffff;
+  background-color: var(--color-primario);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   7. PÁGINA DE INICIO
+   ========================================= */
+
+/* Presentación */
+
+.presentacion {
+  text-align: center;
+  background-color: var(--color-superficie);
+}
+
+.presentacion img {
+  width: 100%;
+  max-width: 800px;
+  margin: 1.5rem auto;
+}
+
+.presentacion p {
+  font-size: 1.1rem;
+}
+
+/* Ventajas: una columna como diseño inicial */
+
+.ventajas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+
   gap: 1rem;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.ventajas li {
+  margin: 0;
+  padding: 1.25rem;
+
+  background-color: var(--color-superficie);
+
+  border-left: 4px solid var(--color-primario);
+  border-radius: var(--radio);
+}
+
+.ventajas strong {
+  display: block;
+  margin-bottom: 0.5rem;
+
+  color: var(--color-primario);
+}
+
+.ventajas p {
+  margin: 0;
+}
+
+/* Testimonio */
+
+.testimonio {
+  margin: 1rem 0;
+  padding: 1.25rem;
+
+  background-color: var(--color-superficie);
+
+  border-left: 4px solid var(--color-secundario);
+  border-radius: var(--radio);
+}
+
+.testimonio blockquote {
+  margin: 0;
+  font-style: italic;
+}
+
+.testimonio figcaption {
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+/* =========================================
+   8. SERVICIOS Y TARJETAS
+   ========================================= */
+
+/* Cuadrícula de bicicletas */
+
+.grid-bicicletas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Organización interna mediante Flexbox */
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: 1rem;
+
+  background-color: var(--color-superficie);
+
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+
+  transition: box-shadow 0.2s ease;
+}
+
+/* Efecto visual suave */
+
+.tarjeta:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+
+  background-color: #ffffff;
+}
+
+.tarjeta h3 {
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* Imagen del taller */
+
+#taller img {
+  width: 100%;
+  max-width: 400px;
+  margin: 1rem auto;
+}
+
+/* Glosario */
+
+dl {
+  margin: 0;
+}
+
+dt {
+  margin-top: 1rem;
+
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+dd {
+  margin: 0.25rem 0 1rem 1rem;
+}
+
+/* =========================================
+   9. TABLAS
+   ========================================= */
+
+/* Desplazamiento horizontal en pantallas pequeñas */
+
+.tabla-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 400px;
+
+  border-collapse: collapse;
+  text-align: center;
+}
+
+caption {
+  padding: 0.75rem;
+
+  color: var(--color-primario);
+  font-weight: 700;
   text-align: left;
 }
 
+th,
+td {
+  padding: 0.6rem;
+  border: 1px solid #8a948e;
+}
+
+/* Encabezados */
+
+thead th {
+  color: #ffffff;
+  background-color: var(--color-primario);
+}
+
+tbody th {
+  color: var(--color-primario);
+  background-color: var(--color-superficie);
+  text-align: left;
+}
+
+/* Filas alternas */
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-superficie);
+}
+
+tfoot td {
+  padding: 1rem;
+
+  background-color: var(--color-superficie);
+  text-align: left;
+}
+
+.tabla-responsive:focus-visible {
+  outline-offset: 2px;
+}
+
+/* =========================================
+   10. FORMULARIOS
+   ========================================= */
+
+form {
+  display: grid;
+
+  width: 100%;
+  max-width: 800px;
+
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0.75rem;
+
+  background-color: var(--color-superficie);
+
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+fieldset {
+  display: grid;
+
+  min-width: 0;
+  gap: 1rem;
+
+  margin: 0;
+  padding: 0.75rem;
+
+  border: 1px solid #7d8c83;
+  border-radius: var(--radio);
+}
+
+/* Selector específico para respetar el atributo hidden */
+
+fieldset[hidden] {
+  display: none;
+}
+
+legend {
+  padding: 0 0.5rem;
+
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+/* Distribución de etiquetas y campos */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+/* Campos de entrada, excepto radios y casillas */
+
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+
+  padding: 0.75rem;
+
+  color: var(--color-texto);
+  background-color: #ffffff;
+
+  font: inherit;
+
+  border: 1px solid #7d8c83;
+  border-radius: var(--radio);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Estado del campo seleccionado */
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primario);
+}
+
+/* Radios y casillas de verificación */
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.2rem;
+  height: 1.2rem;
+
+  flex-shrink: 0;
+
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.opcion label {
+  cursor: pointer;
+}
+
+form button {
+  width: 100%;
+}
+
+/* Avisos informativos */
+
+.aviso {
+  padding: 1rem;
+
+  color: #854000;
+  background-color: #fff4e5;
+
+  border-left: 4px solid var(--color-destacado);
+  border-radius: var(--radio);
+}
+
+/* Confirmación del formulario */
+
+#mensaje-reserva {
+  margin: 0;
+
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+#mensaje-reserva:not(:empty) {
+  padding: 1rem;
+
+  background-color: #e2f1e8;
+  border-radius: var(--radio);
+}
+
+/* =========================================
+   11. CONTACTO Y MAPA
+   ========================================= */
+
+.datos-contacto {
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+
+  background-color: var(--color-superficie);
+
+  border-radius: var(--radio);
+  overflow-wrap: anywhere;
+}
+
+.datos-contacto p:last-child {
+  margin-bottom: 0;
+}
+
+/* Mapa adaptable a la pantalla */
+
+iframe {
+  display: block;
+
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+
+  margin: 1.5rem auto;
+
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+/* =========================================
+   12. VÍDEO Y PREGUNTAS FRECUENTES
+   ========================================= */
+
+video {
+  width: 100%;
+  max-width: 800px;
+
+  margin: 1rem auto;
+
+  background-color: #000000;
+}
+
+.faq {
+  display: grid;
+  gap: 1rem;
+}
+
+details {
+  padding: 1rem;
+
+  background-color: var(--color-superficie);
+
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+summary {
+  color: var(--color-primario);
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--color-destacado);
+}
+
+details[open] {
+  border-left: 4px solid var(--color-primario);
+}
+
+details p {
+  margin: 1rem 0 0;
+}
+
+/* =========================================
+   13. PIE DE PÁGINA
+   ========================================= */
+
 footer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 0.75rem 1rem;
-  padding: 1.25rem;
+
+  gap: 1rem;
+  padding: 1.5rem;
+
   color: #ffffff;
-  background-color: #1a7f5a;
+  background-color: var(--color-primario);
+
+  text-align: center;
+  border-radius: var(--radio);
 }
 
 footer p {
@@ -145,73 +809,306 @@ footer a:focus-visible {
   color: #ffffff;
 }
 
-table {
-  width: 40%; /* Opcional: hace que la tabla ocupe todo el ancho disponible */
-  border-collapse: collapse; /* Une los bordes de las celdas en una sola línea */
-  text-align: center;
-  margin: 0 auto;     /* Centra el bloque de la tabla horizontalmente */
-  margin-bottom: 50px;
+footer :focus-visible {
+  outline-color: #ffffff;
 }
 
-th, td {
-  border: 1px solid #8a948e; /* Gris con buen contraste para que las líneas se vean nítidas */
-  padding: 0.75rem; /* Espacio interno para que el texto no toque las líneas */
+/* =========================================
+   14. DISEÑO ADAPTABLE - MOBILE FIRST
+   ========================================= */
+
+/* Tablets y pantallas medianas */
+
+@media screen and (min-width: 600px) {
+  body {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  main {
+    gap: 1.5rem;
+  }
+
+  main section {
+    padding: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  header img {
+    width: 240px;
+  }
+
+  header nav a {
+    font-size: 1rem;
+  }
+
+  .ventajas,
+  .grid-bicicletas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  th,
+  td {
+    padding: 0.85rem;
+  }
+
+  form {
+    padding: 1.5rem;
+  }
+
+  fieldset {
+    padding: 1.25rem;
+  }
+
+  form button {
+    width: auto;
+    justify-self: start;
+  }
+
+  iframe {
+    aspect-ratio: 16 / 9;
+  }
+
+  footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* Estilo para la fila de encabezados (opcional, mejora mucho la lectura) */
-th {
-  background-color: #146346;
-  color: #ffffff;
-  font-weight: bold;
+/* Ordenadores y pantallas grandes */
+
+@media screen and (min-width: 900px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    justify-items: stretch;
+  }
+
+  header img {
+    width: 240px;
+  }
+
+  header nav ul {
+    justify-content: flex-end;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .ventajas,
+  .grid-bicicletas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  footer {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    text-align: left;
+  }
 }
 
-/* Filas alternas con un verde muy suave para guiar la vista (opcional) */
-tr:nth-child(even) {
-  background-color: #f4f8f6;
+/* =========================================
+   15. PREFERENCIAS DE ACCESIBILIDAD
+   ========================================= */
+
+/* Elimina las transiciones si el usuario
+   ha solicitado reducir el movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  header nav a,
+  .boton,
+  .tarjeta {
+    transition: none;
+  }
 }
 
-form {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
-  background-color: #f4f8f6;
+/* =========================================
+   16. VERSIÓN PARA IMPRIMIR
+   ========================================= */
+
+@media print {
+  /* Ocultar elementos innecesarios en papel */
+
+  nav,
+  .skip-link,
+  .acciones,
+  .boton,
+  video,
+  iframe {
+    display: none;
+  }
+
+  /* Texto negro sobre fondo blanco */
+
+  body {
+    display: block;
+
+    max-width: none;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    color: #000000;
+    background-color: #ffffff;
+
+    font-size: 11pt;
+  }
+
+  header,
+  main,
+  footer {
+    display: block;
+  }
+
+  header {
+    border-bottom: 1px solid #000000;
+    margin-bottom: 1rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  dt,
+  caption,
+  summary,
+  .ventajas strong,
+  .testimonio figcaption,
+  legend,
+  #mensaje-reserva {
+    color: #000000;
+    background-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main section {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+
+    border: 0;
+  }
+
+  .presentacion,
+  .ventajas li,
+  .tarjeta,
+  .testimonio,
+  .datos-contacto,
+  .aviso,
+  details,
+  form,
+  #mensaje-reserva:not(:empty) {
+    color: #000000;
+    background-color: #ffffff;
+    box-shadow: none;
+  }
+
+  .tarjeta,
+  details,
+  .testimonio {
+    break-inside: avoid;
+  }
+
+  .ventajas,
+  .grid-bicicletas {
+    display: block;
+  }
+
+  .ventajas li,
+  .tarjeta {
+    margin-bottom: 1rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .tarjeta img {
+    max-width: 200px;
+    aspect-ratio: auto;
+  }
+
+  .presentacion img {
+    max-width: 400px;
+  }
+
+  /* Mantener las tablas completas en el papel */
+
+  .tabla-responsive {
+    overflow: visible;
+  }
+
+  table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  th,
+  td {
+    color: #000000;
+    border: 1px solid #000000;
+  }
+
+  thead th,
+  tbody th,
+  tbody tr:nth-child(even),
+  tfoot td {
+    color: #000000;
+    background-color: #ffffff;
+  }
+
+  /* Mostrar las direcciones de enlaces externos */
+
+  a,
+  footer a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    margin-top: 1.5rem;
+    padding: 1rem 0;
+
+    color: #000000;
+    background-color: #ffffff;
+
+    border-top: 1px solid #000000;
+    border-radius: 0;
+
+    text-align: left;
+  }
 }
-
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
-iframe {
-  width: 50%;          /* Ocupa todo el ancho disponible de su contenedor */
-  max-width: 100%;      /* Evita que se desborde en pantallas pequeñas */
-  height: auto;         /* Anula la altura fija del HTML */
-  aspect-ratio: 16 / 9; /* Mantiene la proporción panorámica (ideal para vídeos) */
-  border: 1px solid #c5d6cd; /* Borde sutil a juego con tu paleta verde */
-  border-radius: 8px;   /* Esquinas redondeadas igual que el formulario */
-  display: block;       /* Elimina un pequeño espacio en blanco inferior por defecto */
-  text-align: center;
-  margin: 0 auto;     /* Centra el bloque de la tabla horizontalmente */
-  margin-top: 30px;
-  margin-bottom: 30px;
-}
-
-
-
-
-/* ==========================
-   RUEDA LIBRE · estilos.css
-   Equipo: NOMBRE DEL EQUIPO
-   ========================== */
-
-/* 1. Variables (sesión 8) */
-
-
-
-/* 2. Base */
-
-/* 3. Estructura de página (sesiones 9 y 10) */
-
-/* 4. Componentes */
-
-/* 5. Consultas de medios (sesión 10) */

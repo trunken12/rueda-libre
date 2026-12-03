@@ -1,88 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Página de preguntas frecuentes de Rueda Libre -->
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preguntas frecuentes</title>
-    <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Preguntas frecuentes sobre alquiler, mantenimiento y reparación de bicicletas eléctricas."
+    />
+    <title>Preguntas frecuentes · Rueda Libre</title>
+    <link rel="icon" type="image/png" href="Imagenes/fav.png" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <header>
-    <!-- TODO: nombre o logo del negocio -->
-    <img src="/Imagenes/logo.png" alt="Logo" width="600">
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="tarifas.html">Tarifas</a></li>
-        <li><a href="reservas.html">Reservas</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="preguntas.html">Preguntas Frecuentes</a></li>
-      </ul>
-    </nav>
-  </header>
+      <a href="index.html">
+        <img src="Imagenes/logo.png" alt="Rueda Libre - Inicio" width="600" />
+      </a>
 
-  <h1>Preguntas frecuentes</h1>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="tarifas.html">Tarifas</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li>
+            <a href="preguntas.html" aria-current="page"
+              >Preguntas frecuentes</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-    <video controls width="640" height="360" poster="video/poster.jpg" preload="metadata">
-        <source src="video/presentacion-rueda-libre.webm" type="video/webm">
-        <source src="video/presentacion-rueda-libre.mp4" type="video/mp4">
-        <track src="video/subtitulos-es.vtt" kind="subtitles" srclang="es" label="Español" default>
-        <p>Tu navegador no soporta el elemento de video.</p>
-    </video>
+    <main id="contenido">
+      <h1>Preguntas frecuentes</h1>
 
-    
+      <p>Resolvemos las dudas más habituales sobre nuestros servicios.</p>
 
+      <!-- Vídeo de presentación con subtítulos -->
+      <section>
+        <h2>Conoce Rueda Libre</h2>
 
-    <details>
-        <summary>1. ¿Necesito carné para alquilar una bici eléctrica?</summary>
-        <p>No. Las bicis eléctricas que alquilamos tienen asistencia hasta 25 km/h y no necesitan carné. Hay que ser mayor de 16 años.</p>
-    </details>
+        <video
+          controls
+          width="640"
+          height="360"
+          poster="video/poster.jpg"
+          preload="metadata"
+        >
+          <source src="video/presentacion-rueda-libre.webm" type="video/webm" />
+          <source src="video/presentacion-rueda-libre.mp4" type="video/mp4" />
 
-    <details>
-        <summary>2. ¿Qué incluye el alquiler?</summary>
-        <p>Casco, candado y cargador de viaje</p>
-    </details>
+          <track
+            src="video/subtitulos-es.vtt"
+            kind="subtitles"
+            srclang="es"
+            label="Español"
+            default
+          />
 
-      <details>
-        <summary>3. ¿Qué pasa si se descarga la batería?</summary>
-        <p>Te explicamos cómo ahorrarla y, si hace falta, te llevamos una de recambio.</p>
-    </details>
+          <p>
+            Tu navegador no permite reproducir este vídeo.
+            <a href="video/presentacion-rueda-libre.mp4">Ver archivo MP4</a>.
+          </p>
+        </video>
+      </section>
 
-    <details>
-        <summary>4. ¿Puedo cancelar una reserva?</summary>
-        <p>Sí, sin coste hasta 24 horas antes escribiendo a hola@ruedalibre.example.</p>
-    </details>
+      <!-- Preguntas y respuestas desplegables -->
+      <section class="faq">
+        <h2>Dudas habituales</h2>
 
-      <details>
-        <summary>5. ¿Hace falta dejar una fianza?</summary>
-        <p>Sí, 50 € por bici, que se devuelven al entregarla.</p>
-    </details>
+        <details>
+          <summary>
+            1. ¿Necesito carné para alquilar una bici eléctrica?
+          </summary>
+          <p>
+            No. Las bicis eléctricas que alquilamos tienen asistencia hasta 25
+            km/h y no necesitan carné. Hay que ser mayor de 16 años.
+          </p>
+        </details>
 
-      <details>
-        <summary>6. ¿Cuánto tarda una revisión de batería y motor?</summary>
-        <p>Entre 1 y 2 días laborables.</p>
-    </details>
+        <details>
+          <summary>2. ¿Qué incluye el alquiler?</summary>
+          <p>Casco, candado y cargador de viaje.</p>
+        </details>
 
-      <details>
-        <summary>7. ¿Reparáis bicis que no sean eléctricas?</summary>
-        <p>Sí, reparamos cualquier bicicleta.</p>
-    </details>
+        <details>
+          <summary>3. ¿Qué pasa si se descarga la batería?</summary>
+          <p>
+            Te explicamos cómo ahorrarla y, si hace falta, te llevamos una de
+            recambio.
+          </p>
+        </details>
 
-      <details>
-        <summary>8. ¿Se puede pagar con tarjeta?</summary>
-        <p>Sí, en la tienda. Aceptamos tarjeta y efectivo.</p>
-    </details>
+        <details>
+          <summary>4. ¿Puedo cancelar una reserva?</summary>
+          <p>
+            Sí, sin coste hasta 24 horas antes escribiendo a
+            <a href="mailto:hola@ruedalibre.example">hola@ruedalibre.example</a
+            >.
+          </p>
+        </details>
 
+        <details>
+          <summary>5. ¿Hace falta dejar una fianza?</summary>
+          <p>Sí, 50 € por bici, que se devuelven al entregarla.</p>
+        </details>
 
-    <hr>
-  <footer>
-    <!-- TODO: dirección, teléfono (tel:) y correo (mailto:) -->
-     <p>Calle de la Rueda, 12, 28901 Getafe (Madrid)</p>
-     <a href="mailto:hola@ruedalibre.example">Escríbenos</a>
-     <a href="tel:+34910000000">Llámanos</a>
-   <!-- <p>&copy; Rueda Libre</p> -->
-    <p>&copy; Rueda Libre</p>
-  </footer>
-</body>
+        <details>
+          <summary>6. ¿Cuánto tarda una revisión de batería y motor?</summary>
+          <p>Entre uno y dos días laborables.</p>
+        </details>
+
+        <details>
+          <summary>7. ¿Reparáis bicis que no sean eléctricas?</summary>
+          <p>Sí, reparamos cualquier bicicleta.</p>
+        </details>
+
+        <details>
+          <summary>8. ¿Se puede pagar con tarjeta?</summary>
+          <p>Sí, en la tienda. Aceptamos tarjeta y efectivo.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>¿Tienes alguna otra pregunta?</h2>
+
+        <p>Ponte en contacto con nosotros para resolver tus dudas.</p>
+
+        <div class="acciones">
+          <a class="boton" href="contacto.html">Contactar</a>
+          <a class="boton boton-secundario" href="reservas.html">Reservar</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <address>Calle de la Rueda, 12, 28901 Getafe (Madrid)</address>
+      <a href="mailto:hola@ruedalibre.example">Escríbenos</a>
+      <a href="tel:+34910000000">Llámanos</a>
+      <p>&copy; Rueda Libre</p>
+    </footer>
+  </body>
 </html>

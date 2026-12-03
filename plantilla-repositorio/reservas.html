@@ -1,153 +1,263 @@
-<!DOCTYPE html>
-<!--
-  Página: Inicio · Rueda Libre
-  Equipo: NOMBRE DEL EQUIPO
-  Última revisión: 19-11-2026
-
--->
+<!doctype html>
+<!-- Página de reservas de Rueda Libre -->
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="Imagenes/fav.png">
-  <!-- TODO: título único y descriptivo, por ejemplo «Inicio · Rueda Libre» -->
-  <title>Inicio · Rueda Libre</title>
-  <!-- TODO (sesión 8): enlaza aquí tu hoja de estilos -->
-   <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
-  <header>
-    <!-- TODO: nombre o logo del negocio -->
-    <img src="/Imagenes/logo.png" alt="Logo" width="600">
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
-        <li><a href="tarifas.html">Tarifas</a></li>
-        <li><a href="reservas.html">Reservas</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="preguntas.html">Preguntas Frecuentes</a></li>
-      </ul>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Formulario de reserva de bicicletas eléctricas y servicios de taller."
+    />
+    <title>Reservas · Rueda Libre</title>
+    <link rel="icon" type="image/png" href="Imagenes/fav.png" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
 
-  <main>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <h1>Reserva tu bici eléctrica</h1>
+    <header>
+      <a href="index.html">
+        <img src="Imagenes/logo.png" alt="Rueda Libre - Inicio" width="600" />
+      </a>
 
-    <form action="/reservas" method="post">
-      <fieldset>
-        <legend>Tus datos</legend>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="tarifas.html">Tarifas</a></li>
+          <li><a href="reservas.html" aria-current="page">Reservas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+    </header>
 
-        <p>
+    <main id="contenido">
+      <h1>Reserva tu bici eléctrica</h1>
 
-          <label for="nombre">Nombre y Apellidos</label>
-            <input type="text" id="nombre" name="nombre" required>
-        </p>
+      <p>
+        Completa el siguiente formulario para solicitar uno de nuestros
+        servicios.
+      </p>
 
-        <p>
-          <label for="correo">Correo electronico</label>
-            <input type="email" id="correo" name="correo" required>
-        </p>
+      <p>Los campos marcados con * son obligatorios.</p>
 
-        <p>
-          <label for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono"
-            pattern="[6789][0-9]{8}"
-            title="El numero debe empezar por 6,7,8,o 9 y tener 9 digitos"
-            maxlength="9"
-            required>
-        </p>
+      <!-- Formulario de reserva -->
+      <form id="formulario-reserva" method="post">
+        <fieldset>
+          <legend>Tus datos</legend>
 
+          <div class="campo">
+            <label for="nombre">Nombre y apellidos *</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              autocomplete="name"
+              required
+            />
+          </div>
 
-      </fieldset>
+          <div class="campo">
+            <label for="correo">Correo electrónico *</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              autocomplete="email"
+              required
+            />
+          </div>
 
-      <fieldset>
-        <legend>Tu reserva</legend>
-        <label for="servicio">Servicio</label>
-        <select id="servicio" name="servicio" required>
-          <option value="">Elige un servicio</option>
-          <option value="alquiler">Alquiler</option>
-          <option value="taller">Taller</option>
-          <option value="revision">Revision de bateria y motor</option>
-          <option value="ruta">Rutas guiadas</option>
-        </select>
-
-
-        <fieldset id="opciones-alquiler" hidden disabled>
-          <legend>Modelo de bicicleta</legend>
-          <input type="radio" id="urbana" name="alquiler" value="alquiler-urbano" required>
-          <label for="urbana">Urbana</label>
-          <input type="radio" id="montaña" name="alquiler" value="alquiler-montaña" required>
-          <label for="montaña">Montaña</label>
-          <input type="radio" id="plegable" name="alquiler" value="alquiler-plegable" required>
-          <label for="plegable">Plegable</label>
+          <div class="campo">
+            <label for="telefono">Teléfono *</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              pattern="[6789][0-9]{8}"
+              title="Introduce nueve dígitos comenzando por 6, 7, 8 o 9"
+              maxlength="9"
+              autocomplete="tel-national"
+              required
+            />
+          </div>
         </fieldset>
 
+        <fieldset>
+          <legend>Tu reserva</legend>
 
-        <p>
-          <label for="fecha">Fecha</label>
-            <input type="date" id="fecha" name="fecha" min="2026-11-10" required>
-        </p>
+          <div class="campo">
+            <label for="servicio">Servicio *</label>
 
-        <p>
-          <label for="hora">Hora</label>
-            <input type="time" id="hora" name="hora" min="09:30" max="19:30"
-            step="60" required>
-        </p>
+            <select id="servicio" name="servicio" required>
+              <option value="">Elige un servicio</option>
+              <option value="alquiler">Alquiler</option>
+              <option value="taller">Taller</option>
+              <option value="revision">Revisión de batería y motor</option>
+              <option value="ruta">Rutas guiadas</option>
+            </select>
+          </div>
 
-        <p>
-          <label for="numero">Numero de personas</label>
-            <input type="number" id="numero" name="numero" min="1" max="8">
-        </p>
+          <!-- Opciones visibles únicamente para el alquiler -->
+          <fieldset id="opciones-alquiler" hidden disabled>
+            <legend>Modelo de bicicleta *</legend>
 
-        <p>
-          <label for="observaciones">Observaciones</label>
-          <textarea id="observaciones" name="observaciones" rows="4"
-          maxlength="300"></textarea>
-        </p>
+            <div class="opcion">
+              <input
+                type="radio"
+                id="urbana"
+                name="alquiler"
+                value="urbana"
+                required
+              />
+              <label for="urbana">Urbana</label>
+            </div>
 
-      </fieldset>
+            <div class="opcion">
+              <input
+                type="radio"
+                id="montana"
+                name="alquiler"
+                value="montana"
+                required
+              />
+              <label for="montana">Montaña</label>
+            </div>
 
-      <p>
-        <input type="checkbox" id="privacidad" name="privacidad" value="si"
-          required>
-        <label for="privacidad">He leído y acepto que Rueda Libre use mis datos únicamente para gestionar esta reserva. Puedo pedir que los borren escribiendo a hola@ruedalibre.example.</label>
-      </p>
+            <div class="opcion">
+              <input
+                type="radio"
+                id="plegable"
+                name="alquiler"
+                value="plegable"
+                required
+              />
+              <label for="plegable">Plegable</label>
+            </div>
+          </fieldset>
 
-      <p>
-        <button type="submit" accesskey="r">Reservar <em>(Alt+R)</em></button>
-      </p>
+          <div class="campo">
+            <label for="fecha">Fecha *</label>
+            <input type="date" id="fecha" name="fecha" required />
+          </div>
 
+          <div class="campo">
+            <label for="hora">Hora *</label>
+            <input
+              type="time"
+              id="hora"
+              name="hora"
+              min="09:30"
+              max="20:00"
+              step="60"
+              required
+            />
 
+            <small
+              >Consulta nuestros
+              <a href="tarifas.html#horarios">horarios de apertura</a> antes de
+              elegir una hora.</small
+            >
+          </div>
 
+          <div class="campo">
+            <label for="numero">Número de personas</label>
+            <input
+              type="number"
+              id="numero"
+              name="numero"
+              min="1"
+              max="8"
+              value="1"
+            />
+          </div>
 
-    </form>
+          <div class="campo">
+            <label for="observaciones">Observaciones</label>
+            <textarea
+              id="observaciones"
+              name="observaciones"
+              rows="4"
+              maxlength="300"
+            ></textarea>
+          </div>
+        </fieldset>
 
+        <div class="opcion">
+          <input
+            type="checkbox"
+            id="privacidad"
+            name="privacidad"
+            value="si"
+            required
+          />
 
-  </main>
+          <label for="privacidad">
+            He leído y acepto las condiciones de privacidad de esta
+            demostración. *
+          </label>
+        </div>
 
-  <hr>
+        <button class="boton" id="enviar-reserva" type="submit" disabled>
+          Reservar
+        </button>
 
-  <footer>
-    <!-- TODO: dirección, teléfono (tel:) y correo (mailto:) -->
-      <p>Calle de la Rueda, 12, 28901 Getafe (Madrid)</p>
-     <a href="mailto:hola@ruedalibre.example">Escríbenos</a>
-     <a href="tel:+34910000000">Llámanos</a>
-    <p>&copy; Rueda Libre</p>
-  </footer>
-  <script>
-    const servicio = document.getElementById("servicio");
-    const opcionesAlquiler = document.getElementById("opciones-alquiler");
+        <p id="mensaje-reserva" role="status"></p>
 
-    function actualizarOpcionesAlquiler() {
-      const esAlquiler = servicio.value === "alquiler";
-      opcionesAlquiler.hidden = !esAlquiler;
-      opcionesAlquiler.disabled = !esAlquiler;
-    }
+        <noscript>
+          <p>Activa JavaScript para probar el formulario de demostración.</p>
+        </noscript>
+      </form>
+    </main>
 
-    servicio.addEventListener("change", actualizarOpcionesAlquiler);
-    actualizarOpcionesAlquiler();
-  </script>
-</body>
+    <footer>
+      <address>Calle de la Rueda, 12, 28901 Getafe (Madrid)</address>
+      <a href="mailto:hola@ruedalibre.example">Escríbenos</a>
+      <a href="tel:+34910000000">Llámanos</a>
+      <p>&copy; Rueda Libre</p>
+    </footer>
+
+    <script>
+      const servicio = document.getElementById('servicio');
+      const opcionesAlquiler = document.getElementById('opciones-alquiler');
+      const formulario = document.getElementById('formulario-reserva');
+      const fecha = document.getElementById('fecha');
+      const mensaje = document.getElementById('mensaje-reserva');
+      const boton = document.getElementById('enviar-reserva');
+
+      // Mostrar los modelos únicamente si se selecciona alquiler.
+      function actualizarOpcionesAlquiler() {
+        const esAlquiler = servicio.value === 'alquiler';
+
+        opcionesAlquiler.hidden = !esAlquiler;
+        opcionesAlquiler.disabled = !esAlquiler;
+      }
+
+      servicio.addEventListener('change', actualizarOpcionesAlquiler);
+      actualizarOpcionesAlquiler();
+
+      // Impedir la selección de fechas anteriores al día actual.
+      const hoy = new Date();
+      const anio = hoy.getFullYear();
+      const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+      const dia = String(hoy.getDate()).padStart(2, '0');
+
+      fecha.min = `${anio}-${mes}-${dia}`;
+
+      // Simular el envío sin transmitir datos a un servidor.
+      formulario.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+
+        formulario.reset();
+        actualizarOpcionesAlquiler();
+
+        mensaje.textContent =
+          'Formulario validado correctamente. No se ha realizado una reserva real.';
+      });
+
+      boton.disabled = false;
+    </script>
+  </body>
 </html>
