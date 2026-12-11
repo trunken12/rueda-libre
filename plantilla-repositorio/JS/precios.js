@@ -15,3 +15,5 @@ function formatoEuro(numero) {
 }
 
 document.getElementById('precio-bici').textContent = formatoEuro(precioFinal());
+
+
