@@ -20,4 +20,12 @@ let errorDias = null;
 try { calcularPresupuesto({ dias: 0, tipo: "urbana" }); } catch (error) { errorDias = error; }
 check("dias invalidos lanzan RangeError", errorDias instanceof RangeError);
 
+let errorTipo = null;
+try { calcularPresupuesto({ dias: 1, tipo: "carretera" }); } catch (error) { errorTipo = error; }
+check("tipos invalidos lanzan RangeError", errorTipo instanceof RangeError);
+
+let errorFines = null;
+try { calcularPresupuesto({ dias: 2, tipo: "urbana", diasFinSemana: 1.5 }); } catch (error) { errorFines = error; }
+check("dias de fin de semana invalidos lanzan RangeError", errorFines instanceof RangeError);
+
 console.log(`${pasadas} comprobaciones superadas`);

@@ -44,7 +44,7 @@
       <p>Los campos marcados con * son obligatorios.</p>
 
       <!-- Formulario de reserva -->
-      <form id="formulario-reserva" method="post">
+      <form id="formulario-reserva" method="post" novalidate>
         <fieldset>
           <legend>Tus datos</legend>
 
@@ -249,12 +249,69 @@
       // Simular el envío sin transmitir datos a un servidor.
       formulario.addEventListener('submit', function (evento) {
         evento.preventDefault();
+        mensaje.className = '';
 
-        formulario.reset();
-        actualizarOpcionesAlquiler();
+        try {
+          const nombre = document.getElementById('nombre');
+          const correo = document.getElementById('correo');
+          const telefono = document.getElementById('telefono');
+          const numero = document.getElementById('numero');
+          const observaciones = document.getElementById('observaciones');
+          const privacidad = document.getElementById('privacidad');
+          const hora = document.getElementById('hora');
 
-        mensaje.textContent =
-          'Formulario validado correctamente. No se ha realizado una reserva real.';
+          if (nombre.value.trim() === '') {
+            throw new RangeError('Introduce tu nombre y apellidos.');
+          }
+          if (!correo.validity.valid || correo.value.trim() === '') {
+            throw new RangeError('Introduce un correo electrónico válido.');
+          }
+          if (!/^[6789][0-9]{8}$/.test(telefono.value)) {
+            throw new RangeError('El teléfono debe tener nueve dígitos y comenzar por 6, 7, 8 o 9.');
+          }
+          if (servicio.value === '') {
+            throw new RangeError('Selecciona un servicio.');
+          }
+          if (servicio.value === 'alquiler') {
+            const modelo = formulario.querySelector('input[name="alquiler"]:checked');
+            if (!modelo) {
+              throw new RangeError('Selecciona el modelo de bicicleta.');
+            }
+          }
+          if (fecha.value === '') {
+            throw new RangeError('Selecciona una fecha de reserva.');
+          }
+          if (fecha.value < fecha.min) {
+            throw new RangeError('La fecha no puede ser anterior al día actual.');
+          }
+          if (hora.value === '' || hora.value < hora.min || hora.value > hora.max) {
+            throw new RangeError('La hora debe estar entre las 09:30 y las 20:00.');
+          }
+
+          const cantidad = Number(numero.value);
+          if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 8) {
+            throw new RangeError('El número de personas debe ser un entero entre 1 y 8.');
+          }
+          if (observaciones.value.length > 300) {
+            throw new RangeError('Las observaciones no pueden superar los 300 caracteres.');
+          }
+          if (!privacidad.checked) {
+            throw new RangeError('Debes aceptar las condiciones de privacidad.');
+          }
+
+          formulario.reset();
+          actualizarOpcionesAlquiler();
+          mensaje.textContent =
+            'Formulario validado correctamente. No se ha realizado una reserva real.';
+          mensaje.className = 'mensaje-exito';
+        } catch (error) {
+          if (error instanceof RangeError) {
+            mensaje.textContent = error.message;
+            mensaje.className = 'mensaje-error';
+          } else {
+            throw error;
+          }
+        }
       });
 
       boton.disabled = false;

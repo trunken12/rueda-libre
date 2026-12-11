@@ -700,6 +700,25 @@ form button {
   border-radius: var(--radio);
 }
 
+#mensaje-reserva.mensaje-error,
+#mensaje-reserva.mensaje-exito {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--radio);
+  font-weight: 600;
+}
+
+#mensaje-reserva.mensaje-error {
+  color: #8a1c1c;
+  background-color: #fdeaea;
+  border-left: 4px solid #b42318;
+}
+
+#mensaje-reserva.mensaje-exito {
+  color: var(--color-primario);
+  background-color: #e2f1e8;
+}
+
 /* =========================================
    11. CONTACTO Y MAPA
    ========================================= */

@@ -32,16 +32,16 @@ function formatoEuro(precio) {
 }
 
 function contarDiasFinDeSemana(dias, datos) {
-  if (Number.isInteger(datos.diasFinSemana)) {
-    if (datos.diasFinSemana < 0 || datos.diasFinSemana > dias) {
-      throw new RangeError("diasFinSemana debe estar entre cero y el numero de dias.");
+  if (datos.diasFinSemana !== undefined && datos.diasFinSemana !== null) {
+    if (!Number.isInteger(datos.diasFinSemana) || datos.diasFinSemana < 0 || datos.diasFinSemana > dias) {
+      throw new RangeError("diasFinSemana debe ser un entero entre cero y el numero de dias.");
     }
     return datos.diasFinSemana;
   }
 
-  if (Number.isInteger(datos.finDeSemana)) {
-    if (datos.finDeSemana < 0 || datos.finDeSemana > dias) {
-      throw new RangeError("finDeSemana debe estar entre cero y el numero de dias.");
+  if (datos.finDeSemana !== undefined && datos.finDeSemana !== null) {
+    if (!Number.isInteger(datos.finDeSemana) || datos.finDeSemana < 0 || datos.finDeSemana > dias) {
+      throw new RangeError("finDeSemana debe ser un entero entre cero y el numero de dias.");
     }
     return datos.finDeSemana;
   }
@@ -121,4 +121,25 @@ if (typeof module !== "undefined" && module.exports) {
     formatoEuro,
     calcularPresupuesto
   };
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////
+if (typeof document !== "undefined") {
+  const celdas = document.querySelectorAll('table tbody td');
+
+  celdas.forEach((td) => {
+    // 1. Limpiar formato (ej. "12,50 €" -> 12.50) y convertir a número
+    const textoLimpio = td.textContent.replace(/[^\d,.-]/g, '').replace(',', '.');
+    const precio = Number(textoLimpio);
+
+    // 2. Comprobar que es un número válido y no una celda vacía o de texto
+    if (!Number.isNaN(precio) && textoLimpio.trim() !== '') {
+      // 3. Modificar el precio (ejemplo: sumar 21% de IVA)
+      const precioModificado = precio * 1.21;
+
+      // 4. Formatear de nuevo y escribir en el td
+      td.textContent = `${precioModificado.toFixed(2).replace('.', ',')} €`;
+    }
+  });
 }
