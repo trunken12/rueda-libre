@@ -24,6 +24,12 @@ Proyecto desarrollado en equipo durante el certificado profesional IFCD0210 — 
 
 No es necesario instalar dependencias adicionales.
 
+Las pruebas JavaScript se ejecutan con:
+
+```bash
+npm test
+```
+
 ## Páginas
 
 | Página               | Archivo          | Estado     |
@@ -211,6 +217,33 @@ Las reglas del equipo contemplan la revisión mediante pull requests antes de in
 - Desarrollo y mejoras: integrantes del equipo.
 
 Rueda Libre es un negocio ficticio creado exclusivamente con fines educativos.
+
+## Tabla de tarifas
+
+Las tarifas validadas con el cliente son las siguientes:
+
+| Tipo | 1-2 dias | 3-6 dias | 7 o mas dias |
+| --- | ---: | ---: | ---: |
+| Urbana | 25 EUR/dia | 22.50 EUR/dia | 20 EUR/dia |
+| Montana | 38 EUR/dia | 34.20 EUR/dia | 30.40 EUR/dia |
+| Plegable | 20 EUR/dia | 18 EUR/dia | 16 EUR/dia |
+
+Extras por dia: casco 3 EUR, sillita 5 EUR y seguro 4 EUR.
+
+**Validacion del cliente:** tarifas confirmadas por el responsable de Rueda Libre, David, en la revision del equipo del 11/12/2026.
+
+## Implementaciones JavaScript
+
+- Version de aplicacion mostrada en consola y pie de pagina.
+- Precios con redondeo, IVA al 21 % y formato europeo.
+- Presupuestos por tramos de duracion y suplementos del 10 % por dia de fin de semana.
+- Validacion de entradas con errores `RangeError`.
+- Descuentos por duracion, socio y temporada aplicados en orden.
+- Catalogo de ocho bicicletas con ordenacion, busqueda sin distinguir acentos y paginacion.
+- Conversion de catalogo a JSON y carga segura mediante `parseSeguro`.
+- Creacion de reservas sin modificar los datos originales.
+- Exportacion e importacion de reservas con fechas ISO.
+- Pruebas con el patron `check(descripcion, condicion)` para precios, presupuestos y catalogo.
 
 ## Estado del proyecto
 

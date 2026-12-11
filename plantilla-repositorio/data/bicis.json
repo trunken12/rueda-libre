@@ -1,0 +1,10 @@
+[
+  { "id": 1, "nombre": "Urbana City", "tipo": "urbana", "precioDia": 25, "disponible": true },
+  { "id": 2, "nombre": "Urbana Eco", "tipo": "urbana", "precioDia": 25, "disponible": false },
+  { "id": 3, "nombre": "Montana Trail", "tipo": "montana", "precioDia": 38, "disponible": true },
+  { "id": 4, "nombre": "Montana Rock", "tipo": "montana", "precioDia": 38, "disponible": true },
+  { "id": 5, "nombre": "Plegable Compact", "tipo": "plegable", "precioDia": 20, "disponible": true },
+  { "id": 6, "nombre": "Plegable Tour", "tipo": "plegable", "precioDia": 22, "disponible": false },
+  { "id": 7, "nombre": "Urbana Clasica", "tipo": "urbana", "precioDia": 24, "disponible": true },
+  { "id": 8, "nombre": "Montana Electrica", "tipo": "montana", "precioDia": 42, "disponible": true }
+]
