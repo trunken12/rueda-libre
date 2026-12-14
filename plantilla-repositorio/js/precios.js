@@ -143,3 +143,38 @@ if (typeof document !== "undefined") {
     }
   });
 }
+//clase padre de biciclatas
+class Bici {
+  constructor(id, precioDia, precioHora, precioFinDeSemana) {
+    this.id = id;
+    this.precioHora = precioHora;
+    this.precioFinDeSemana = precioFinDeSemana;
+    this.precioDia = precioDia;
+  }
+  //clase hija de bicicletas
+  coste(dias) {
+    return this.precioDia * dias;
+  }
+}
+//clase heredada
+class BiciUrbana extends Bici {
+  constructor(id, precioDia, precioHora, precioFinDeSemana) {
+    super(id, precioDia, precioHora, precioFinDeSemana);
+  }
+}
+class BiciMontaña extends Bici {
+  constructor(id, precioDia, precioHora, precioFinDeSemana) {
+    super(id, precioDia, precioHora, precioFinDeSemana);
+  }
+}
+class BiciPlegable extends Bici {
+  constructor(id, precioDia, precioHora, precioFinDeSemana) {
+    super(id, precioDia, precioHora, precioFinDeSemana);
+  }
+
+  
+}
+const flota = [new Bici(1, 10), new BiciUrbana(2, 30.25, 	7.26, 	54.45 )];
+for (const bici of flota) {
+  console.log(bici.id, bici.coste(2));
+}
