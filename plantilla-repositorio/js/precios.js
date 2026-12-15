@@ -7,12 +7,6 @@ const TARIFAS_POR_TIPO = Object.freeze({
   plegable: 20
 });
 
-const EXTRAS_POR_DIA = Object.freeze({
-  casco: 3,
-  sillita: 5,
-  seguro: 4
-});
-
 function redondear(precio) {
   return Math.round((Number(precio) + Number.EPSILON) * 100) / 100;
 }
@@ -145,13 +139,14 @@ if (typeof document !== "undefined") {
 }
 //clase padre de biciclatas
 class Bici {
+  #precio;
   constructor(id, precioDia, precioHora, precioFinDeSemana) {
     this.id = id;
     this.precioHora = precioHora;
     this.precioFinDeSemana = precioFinDeSemana;
     this.precioDia = precioDia;
   }
-  //clase hija de bicicletas
+  //clase hijo de bicicletas
   coste(dias) {
     return this.precioDia * dias;
   }
